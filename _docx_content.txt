@@ -1,0 +1,122 @@
+Implementation Plan - Medical Credentialing Process Automation
+Goal Description
+Automate the control of medical credentialing processes to replace manual spreadsheets. The system will provide full traceability, time measurement per stage, and automatic notifications via Google Chat.
+User Review Required
+ Confirm database credentials and access.
+ Review proposed database schema.
+ Confirm Google Chat webhook integration details (for later phases).
+Architecture
+1. Database (MySQL)
+Tables:
+users (id, name, email, role)
+processes (id, provider_name, created_at, status, current_stage_id)
+stages (id, name, sla_hours, order)
+history (id, process_id, stage_id, enter_time, exit_time, duration_seconds)
+2. Backend (Node.js + Express)
+REST API for frontend communication.
+Logic for calculating time in stages.
+Scheduler for checking SLA breaches (for notifications).
+3. Frontend (React + Vite)
+Dashboard to view all active processes.
+Forms to add new processes.
+Detailed view of a process with history timestamps.
+Proposed Changes
+Phase 1: MVP Operational (Current Focus)
+Backend
+[NEW] backend/server.js: Entry point.
+[NEW] backend/config/db.js: Database connection.
+[NEW] backend/models/: Database models.
+[NEW] backend/routes/: API routes.
+[NEW] backend/controllers/: Logic for handling requests.
+Frontend
+[NEW] frontend/: React application using Vite.
+[NEW] frontend/src/components/: Reusable components (Table, Form).
+[NEW] frontend/src/pages/: Dashboard, ProcessDetails.
+[NEW] frontend/src/services/api.js: Axios instance for API calls.
+Verification Plan
+Automated Tests
+API endpoint testing using Postman/curl.
+Unit tests for time calculation logic.
+Manual Verification
+Create a new process via the UI.
+Move the process to the next stage.
+Verify the history table updates with correct timestamps.
+Check if the dashboard reflects the new status.
+Project: Medical Credentialing Process Automation
+initialize_project_structure
+Create frontend directory with Vite + React
+Create backend directory with Node.js + Express
+ Setup MySQL database connection
+ implementation_plan
+ Create 
+implementation_plan.md detailing the architecture, database schema, and API endpoints
+ develop_mvp_backend
+ Implement database models (Processos, Etapas, Historico)
+ Create API endpoints for CRUD operations
+ Implement time tracking logic
+ develop_mvp_frontend
+ Create dashboard for process tracking
+ Implement forms for creating and updating processes
+ Integrate frontend with backend API
+ verify_and_test
+ Test the full flow: creation, update, and tracking
+ Verify time calculations and alerts (mocked for now)
+Proposta de Automação do Controle de Processos de Credenciamento Médico
+🎯 Objetivo
+Desenvolver uma solução web para automatizar e otimizar o controle dos processos de inclusão de novos médicos, permitindo rastreabilidade completa das etapas, mensuração de tempo em cada setor e notificações automáticas de atrasos ou retornos de fluxo atraves do google chat
+🧩 Problema Atual
+Atualmente o controle é feito por planilha manual, o que gera limitações importantes:
+Não há registro histórico de movimentação entre setores
+Não é possível medir quanto tempo cada etapa leva
+Não existe alerta de processos parados ou devolvidos
+Dificuldade para identificar gargalos operacionais
+Dependência de acompanhamento manual
+Esses pontos impactam diretamente a eficiência operacional e a visibilidade gerencial do processo.
+💡 Solução Proposta
+Desenvolver um sistema web integrado a banco de dados MySQL capaz de:
+Registrar cada movimentação do processo entre setores
+Calcular automaticamente o tempo de permanência em cada etapa
+Identificar atrasos com base em SLA configurável
+Exibir dashboards com métricas e indicadores
+Notificar responsáveis via chatbot no Google Chat quando:
+processo ficar parado além do prazo
+processo retornar para etapa anterior
+etapa for concluída
+🏗️ Arquitetura da Solução
+O sistema será estruturado em três camadas:
+1. Banco de Dados (MySQL)
+Responsável por armazenar processos, etapas e histórico de movimentações.
+2. Backend (API)
+Serviço responsável pela lógica de negócio, cálculos de tempo, validações e envio de alertas.
+3. Interface Web
+Tela simples e intuitiva onde usuários poderão:
+cadastrar processos
+atualizar status
+visualizar histórico
+acompanhar indicadores
+🚀 Plano de Desenvolvimento
+Fase 1 — MVP Operacional
+Modelagem do banco de dados
+API básica de cadastro e movimentação
+Interface simples de acompanhamento
+Registro automático de tempo por etapa
+Fase 2 — Inteligência Operacional
+Dashboard com métricas
+Indicadores de SLA
+Ranking de gargalos
+Relatórios gerenciais
+Fase 3 — Automação e Alertas
+Chatbot integrado ao Google Chat
+Notificações automáticas
+Relatórios periódicos automatizados
+📈 Benefícios Esperados
+Visibilidade total do fluxo
+Redução de atrasos
+Identificação de gargalos
+Padronização do processo
+Maior previsibilidade de prazos
+Redução de retrabalho
+Base de dados para melhoria contínua
+🧠 Diferencial Estratégico
+Ao invés de apenas digitalizar a planilha atual, a solução propõe um sistema estruturado com histórico de eventos, permitindo análises reais de desempenho operacional — algo impossível no modelo atual.
+segue anexo exemplo print da tabela
